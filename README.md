@@ -1,6 +1,6 @@
 # tilewell-privacy
 
-Public web of **Tilewell**, a phonics letter tile app for iPhone and iPad. Served at
+Public web of **Tilewell**, a phonics letter tile app for iPhone, iPad and Android. Served at
 <https://tilewell.baltajmn.dev/> by GitHub Pages from `main`, behind Cloudflare (CNAME `tilewell` to
 `baltajmn.github.io`, proxied), like `humwell-privacy`.
 
@@ -11,4 +11,4 @@ Public web of **Tilewell**, a phonics letter tile app for iPhone and iPad. Serve
 | `legal.html` | Legal notice (LSSI art. 10), same owner details as the other apps' webs |
 | `tw/` | Stylesheet and icons |
 
-Terms of use are Apple's standard EULA. The app's code lives in `~/AndroidStudioProjects/Tilewell`.
+Terms of use: `legal.html#terms` (Apple's standard EULA on iPhone, Google Play's terms on Android). The app's code lives in `~/AndroidStudioProjects/Tilewell`.
