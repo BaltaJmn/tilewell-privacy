@@ -7,6 +7,7 @@ Public web of **Tilewell**, a phonics letter tile app for iPhone, iPad and Andro
 | Path | What it is |
 |---|---|
 | `index.html` | What the app does, price, support contact. Support and marketing URL in the App Store |
+| `nonsense-words/` | Free generator of printable nonsense word sheets, to bring teachers and parents to the app. Its words come from `swift tools/nonsense.swift`: run it after changing a pattern or the list of rude words |
 | `privacy/` | Privacy policy. The URL in the app's paywall and in the App Store |
 | `legal.html` | Legal notice (LSSI art. 10), same owner details as the other apps' webs |
 | `tw/` | Stylesheet and icons |

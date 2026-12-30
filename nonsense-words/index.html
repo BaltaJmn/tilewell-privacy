@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonsense Word Generator: free printable lists by phonics pattern</title>
+<meta name="description" content="Pick the phonics patterns, get a fresh sheet of nonsense words, and print it. CVC, digraphs, blends, silent e, vowel teams and r-controlled. Free, no sign-up.">
+<link rel="canonical" href="https://tilewell.baltajmn.dev/nonsense-words/">
+<meta property="og:title" content="Nonsense Word Generator">
+<meta property="og:description" content="Pick the phonics patterns, get a fresh sheet of made-up words, and print it. Free, no sign-up.">
+<meta property="og:url" content="https://tilewell.baltajmn.dev/nonsense-words/">
+<meta property="og:image" content="https://tilewell.baltajmn.dev/tw/icon-180.png">
+<link rel="icon" href="/tw/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/tw/icon-180.png">
+<link rel="stylesheet" href="/tw/site.css">
+<style>
+fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+legend { font-weight: 650; padding: 0; margin-bottom: 8px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.pick label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pick input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+.do { display: flex; flex-wrap: wrap; gap: 10px; }
+.do button { font: inherit; font-weight: 650; min-height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid var(--accent); background: none; color: var(--accent); cursor: pointer; }
+.do .main { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sheet { background: #fff; color: #111; border: 1px solid var(--line); border-radius: 6px; padding: 28px; margin: 28px 0 8px; }
+.sheet header { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: .95rem; margin-bottom: 22px; }
+.sheet header span { flex: 1 1 150px; border-bottom: 1px solid #777; padding-bottom: 2px; }
+.sheet ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px 10px; }
+.sheet li button { all: unset; box-sizing: border-box; width: 100%; padding: 8px 4px; border-radius: 8px; cursor: pointer;
+  font: 1.75rem/1.3 "Century Gothic", Futura, "URW Gothic", Andika, Verdana, sans-serif; letter-spacing: .03em; }
+.sheet li button:hover { background: #EEF3FC; }
+.sheet li button:focus-visible { outline: 3px solid #2966CC; }
+.sheet.cards header { display: none; }
+.sheet.cards ol { gap: 0; padding: 0 1px 1px 0; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.sheet.cards li { border: 1px dashed #999; margin: 0 -1px -1px 0; }
+.sheet.cards li button { text-align: center; padding: 34px 4px; }
+.sheet .key { font-size: .85rem; margin: 22px 0 0; color: #444; }
+.sheet .made-at { font-size: .8rem; margin: 22px 0 0; color: #555; }
+.hint { color: var(--muted); font-size: .92rem; margin: 0 0 28px; }
+.words { font-size: 1.08rem; }
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; padding: 0; }
+  main > :not(.sheet) { display: none !important; }
+  .sheet { border: 0; padding: 0; margin: 0; }
+  .sheet header { flex-wrap: nowrap; }
+  .sheet ol { grid-template-columns: repeat(4, 1fr); gap: 5mm 6mm; }
+  .sheet.cards ol { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .sheet li { break-inside: avoid; }
+  .sheet li button { font-size: 24pt; padding: 1mm 0; }
+  .sheet.cards li button { font-size: 32pt; padding: 8mm 0; }
+  .sheet .key { transform: rotate(180deg); }
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Nonsense Word Generator",
+ "url": "https://tilewell.baltajmn.dev/nonsense-words/",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+ "description": "Makes printable lists and cards of nonsense words by phonics pattern."
+}
+</script>
+</head>
+<body>
+<main>
+<a class="brand" href="/"><img src="/tw/icon-180.png" alt="">Tilewell</a>
+<h1>Nonsense word generator</h1>
+<p class="lede">Pick the patterns you have taught, and print a fresh sheet of made-up words. Free, with no sign-up.</p>
+
+<form id="form">
+<fieldset><legend>Patterns</legend><div class="pick" id="patterns"></div></fieldset>
+<fieldset><legend>Words</legend><div class="pick">
+<label><input type="radio" name="kind" value="made" checked>Made up</label>
+<label><input type="radio" name="kind" value="mix">Half real, half made up</label>
+</div></fieldset>
+<fieldset><legend>How many</legend><div class="pick">
+<label><input type="radio" name="count" value="12">12</label>
+<label><input type="radio" name="count" value="20" checked>20</label>
+<label><input type="radio" name="count" value="40">40</label>
+</div></fieldset>
+<fieldset><legend>Print as</legend><div class="pick">
+<label><input type="radio" name="layout" value="list" checked>List</label>
+<label><input type="radio" name="layout" value="cards">Cards to cut out</label>
+</div></fieldset>
+<div class="do"><button class="main" type="submit">New words</button><button type="button" id="print">Print</button></div>
+</form>
+
+<section class="sheet" id="sheet" aria-label="Word sheet">
+<header><span>Name</span><span>Date</span><span id="score">Score</span></header>
+<ol id="words"></ol>
+<p class="key" id="key" hidden></p>
+<p class="made-at">Free word sheets: tilewell.baltajmn.dev/nonsense-words</p>
+</section>
+<p class="hint" id="hint" role="status">Tap a word to swap it for another.</p>
+<noscript><p>The generator needs JavaScript. The lists below work without it.</p></noscript>
+
+<div class="box"><p><strong>Want to build these with letter tiles?</strong> Tilewell is a letter tile board for iPhone, iPad and Android. The board, every tile and the sounds of the 26 letters are free. The paid version sounds out whole words, made-up ones too.</p>
+<p><a href="https://apps.apple.com/app/apple-store/id6833336538?pt=129564006&amp;ct=web-nonsense&amp;mt=8">Tilewell on the App Store</a> &nbsp; <a href="https://play.google.com/store/apps/details?id=com.baltajmn.tilewell&amp;referrer=utm_source%3Dtilewell.baltajmn.dev%26utm_medium%3Dweb%26utm_campaign%3Dweb-nonsense">Tilewell on Google Play</a></p></div>
+
+<h2>Why practice with nonsense words?</h2>
+<p>A child can know "cat" by sight. Nobody knows "vab" by sight, so reading it shows whether the child can turn letters into sounds and blend them. Use them for a quick check of a pattern you have already taught, and keep most reading practice in real words and real sentences.</p>
+
+<h2>How these words are chosen</h2>
+<p>Each made-up word is checked by a program against an English dictionary and a list of names. We also look for real words it could sound like, so "bote" (boat) and "trane" (train) are left out, and so are rude words and words that sound like one. Letters that a beginner could read two ways are avoided: no soft c or g, and no ea, ow or oo. English is messy, so read the sheet before you print it, and tap any word you would like to change.</p>
+
+<h2>Nonsense word lists by pattern</h2>
+<p>Up to thirty from each pattern, ready to copy. The generator above has more.</p>
+<!--lists-->
+<h3 id="short-a">Short a (CVC)</h3>
+<p>Consonant, short a, consonant.</p>
+<p class="words">mam, mab, hab, vap, vam, vab, pab, pag, yag, yab, yat, dag, zad, zab, zam, zat, zax, gax, cag, cax</p>
+<h3 id="short-e">Short e (CVC)</h3>
+<p>Consonant, short e, consonant.</p>
+<p class="words">bep, meb, mep, nen, jeg, jex, jep, tep, teb, wem, weg, wex, wep, veb, vep, pem, yeb, yed, yem, yex, zex, zep, zet, zeb, zeg, fep, fex, feg</p>
+<h3 id="short-i">Short i (CVC)</h3>
+<p>Consonant, short i, consonant.</p>
+<p class="words">bim, bip, mib, mig, lig, nim, nin, nid, hib, kib, jix, tig, tib, wib, vib, vig, vit, pib, fip, fim</p>
+<h3 id="short-o">Short o (CVC)</h3>
+<p>Consonant, short o, consonant.</p>
+<p class="words">mog, nop, jom, tox, vop, vob, vom, pob, rop, yog, yot, yox, zod, zob, zom, zot, zop, gom, gog, fod, fom</p>
+<h3 id="short-u">Short u (CVC)</h3>
+<p>Consonant, short u, consonant.</p>
+<p class="words">mup, mub, lud, nud, nug, nup, jub, tud, vut, vup, vux, vud, vug, vub, vum, vun, pum, sug, rup, yut, yub, yug, yud, yun, dut, zun, zub, zud, zug, zux</p>
+<h3 id="digraphs">Digraphs: sh, ch, th, wh, ck</h3>
+<p>Two letters, one sound, with a short vowel.</p>
+<p class="words">nith, hesh, fesh, dush, duth, tish, zesh, zeth, zeck, thub, thut, thup, thap, thab, thag, thep, thed, theg, theb, thim, thib, thid, thig, thip, thit, thop, thom, thob, thog, vosh</p>
+<h3 id="ng-nk">ng and nk</h3>
+<p>Glued endings: ang, ing, ong, ung, ank, ink, onk, unk.</p>
+<p class="words">scung, pank, brunk, nink, crong, blong, blonk, drang, flang, snung, snunk, slank, fring, frink, mank, mang, trink, smonk, smong, pring, vong, vonk, grank, grang, tronk, trong, sming, smink, nonk, nong</p>
+<h3 id="blends-start">Beginning blends (CCVC)</h3>
+<p>Two consonants you can both hear, a short vowel and a consonant.</p>
+<p class="words">crad, cran, crep, creb, crin, crim, crig, crit, crom, crod, crog, crob, crug, crub, clut, clup, clun, clug, clin, clib, clig, clon, clom, clob, clab, clag, clat, cled, cleb, clep</p>
+<h3 id="blends-end">Ending blends (CVCC)</h3>
+<p>A short vowel and two consonants you can both hear.</p>
+<p class="words">pamp, paft, pask, lask, lant, nilk, nilt, nilp, nimp, nint, nisk, nist, saft, hest, hesk, hend, hent, helt, cosk, moft, momp, fesk, feft, felk, felp, femp, dunt, dulp, dult, dulk</p>
+<h3 id="silent-e">Silent e (CVCe)</h3>
+<p>The e is silent and the vowel says its name.</p>
+<p class="words">scube, scuke, scume, pame, pape, labe, blide, blibe, blile, blime, blike, brube, brupe, nime, crobe, blole, blome, blope, drate, drabe, drale, flane, snube, flabe, snune, snume, snule, flape, flate, slape</p>
+<h3 id="vowel-teams">Vowel teams: ai, ay, ee, oa</h3>
+<p>Only the teams that nearly always make one sound; ea, ow and oo can be read two ways, so they are left out.</p>
+<p class="words">paim, skeel, skeek, croaf, moaf, feep, bloap, bloaf, bloam, drail, drait, flait, flain, slail, slaim, pleen, pleem, pleel, pleep, zeek, zeet, zeep, speem, speep, smoap, smoad, smoaf, smoam, smoan, voam</p>
+<h3 id="r-controlled">R-controlled: ar, or, er, ir, ur</h3>
+<p>The r changes the vowel. er, ir and ur sound the same.</p>
+<p class="words">scurb, scurm, scurp, parn, parb, parp, larb, larm, lart, larp, blirp, blirm, blirn, blirk, brurt, brurp, brurd, brurb, brurm, brurk, nirn, nirb, nirp, sarm, skerm, skerb, skerp, crort, crorp, crorm</p>
+
+<!--end lists-->
+
+<footer><a href="/">Tilewell</a><a href="/privacy/">Privacy policy</a><a href="/legal.html">Legal notice</a><a href="mailto:baltajmn@gmail.com?subject=Nonsense%20words">Tell us about a word</a></footer>
+</main>
+<script>
+/*data*/
+const PATTERNS=[
+{id:"short-a",title:"Short a (CVC)",made:"mam mab hab vap vam vab pab pag yag yab yat dag zad zab zam zat zax gax cag cax",real:"cat bat hat mat rat sat pat fan map cap tap nap lap bag rag tag wag can man pan ran van ham jam dad sad mad bad wax"},
+{id:"short-e",title:"Short e (CVC)",made:"bep meb mep nen jeg jex jep tep teb wem weg wex wep veb vep pem yeb yed yem yex zex zep zet zeb zeg fep fex feg",real:"bed red fed wed hen pen ten den men jet net pet set wet vet get met let yet leg peg beg web yes"},
+{id:"short-i",title:"Short i (CVC)",made:"bim bip mib mig lig nim nin nid hib kib jix tig tib wib vib vig vit pib fip fim",real:"big dig fig pig wig bit fit hit kit sit pit dip hip lip rip sip tip zip fin pin tin win kid lid hid mix six fix him"},
+{id:"short-o",title:"Short o (CVC)",made:"mog nop jom tox vop vob vom pob rop yog yot yox zod zob zom zot zop gom gog fod fom",real:"cot dot got hot lot not pot rot top hop mop pop cop box fox job mob rob sob nod rod pod jog hog dog log fog"},
+{id:"short-u",title:"Short u (CVC)",made:"mup mub lud nud nug nup jub tud vut vup vux vud vug vub vum vun pum sug rup yut yub yug yud yun dut zun zub zud zug zux zup zut gub gug fub fum fup",real:"bug hug jug mug rug tug dug bun fun run sun cup pup cub rub tub sub bus gum hum sum mud bud cut hut nut but"},
+{id:"digraphs",title:"Digraphs: sh, ch, th, wh, ck",made:"nith hesh fesh dush duth tish zesh zeth zeck thub thut thup thap thab thag thep thed theg theb thim thib thid thig thip thit thop thom thob thog vosh vock wesh weth hosh thock zath zash vash vath shog shab cuth resh sish jith kesh nush thuck veth puth hish hith besh jeck jesh jeth yeck yeth huth dath dack futh fush gath jath whib whem wheg whep yath chack fith zuck zush zuth luth rish muth pish thack dith losh yock yosh tath tash mish fosh bith peth pesh nesh theck zosh fash fath kish vuth vush vuck chot chob chog chon chom chig chib chim cheb ched cheg chag chab chud chup chut yush yuth tesh teth zith zish vish vith",real:"ship shop shut shed fish dish wish cash mash rush chip chop chin chat much rich such thin path bath math with then this that them when whip which duck back sack lock rock sock kick pick sick neck deck"},
+{id:"ng-nk",title:"ng and nk",made:"scung pank brunk nink crong blong blonk drang flang snung snunk slank fring frink mank mang trink smonk smong pring vong vonk grank grang tronk trong sming smink nonk nong jonk zank zang glunk glung vank spang stonk stong blang prunk prung fronk frong sponk spong dring nung nunk scang pung dronk drong frung hink hing glong glonk smank smang grunk grung tunk twing gank spink sping ponk trung crang spung plung jank gonk clong flonk flong ronk swink sking fing zung zunk glink drung snang snank lunk brang brank cank pling runk sconk scong nank nang lonk smung smunk yonk flink crink cring frang grong gronk donk fonk bink trank snonk snong slong slonk brong gring grink prang zong stang plong fank glank glang vunk vung gung yunk snink sning blunk blung pronk plang vink ving",real:"ring sing king wing hang bang pink sink wink bank tank junk bunk honk"},
+{id:"blends-start",title:"Beginning blends (CCVC)",made:"crad cran crep creb crin crim crig crit crom crod crog crob crug crub clut clup clun clug clin clib clig clon clom clob clab clag clat cled cleb clep brub brug brun brup brep breb breg brap brab brom brob brop brip brid brib skig skib skem skeb skeg sket snep snet sneb sneg snen snem snat snan snam snad snab snop snod snog snom snon snig snid snib snin snim snun snum trag trab trat trep treb treg trem trit trin trib trog trob trom tron trub trug trum trut slin slib slig slon slom slod slad slan slet slep slem sleg sleb slun smup smum smun smub smud smot smop smod smob smon smom smip smim smin smid smig smib smem smen smeb smed smep smet smat smap smad smab smam sman twim twid twib twip twep twet twem tweb tweg frum frun frud frub frut frup frab frep frem freg freb frim frin frib frip frop fron frob preb pren prem pret prap prab prad pran prin prib prip prup prug prud prub prun prum spup sput spum spub spug spem speb speg spep spet spap spad spag spab spop spom spob spog spod spim spig spib spip swip swit swib swid swin glub glug glun swep swem sweg swed sweb glog glod glon glot glit glip glid glig glim gleg glep glet glan glag glab glat glap plud plub plun plut plup plip plib plim plin plob plog plon plom plam plab plad plap plep pleg plem stap stam stad steb stip stit stib stig stim stin stog stod stob ston stom stut stug stum blig blid blib blim blom blon blod blop blat blap blan blam blad blem bleg blep blut blun blub blug flob flom flon flib flig flim flet flep flen flem fleg fleb flad flun flum flug flut flup drut drud drun drap drad dran dreb dreg drep dret drin drim drig drod drob drom scub scun scod scog scob scom scon grun grug grud grup grut grom gron grob grod grib grem greb grag grat grap",real:"flag flat stop step spot spin skip slip slim snap snip swim trap trip drum drip grab grin crab crib clap clip plan plum glad flip brag sled"},
+{id:"blends-end",title:"Ending blends (CVCC)",made:"pamp paft pask lask lant nilk nilt nilp nimp nint nisk nist saft hest hesk hend hent helt cosk moft momp fesk feft felk felp femp dunt dulp dult dulk tist tisk tilp tilk timp mant mamp maft zesk zelt zelp zelk zemp zent zeft lelp lelt lelk lemp lesk seft semp selk selp sesk hamp hask tomp tosk vosk voft vond vomp nosk nont nond nomp noft wemp wesk hoft hosk josk joft jomp zaft zamp zand zast zask meft memp melp melk mesk vask vaft culk culp cund resk relt relp relk remp sisk silp jisk jilp jilk kesk kelk nulk nulp nult nump nund nunt nuft nusk sosk veft velt velk vemp vesk pulk pult pusk pust rask hilk hilp himp beft belp bemp besk jelk jelp jemp jeft jesk yeft yent yend yemp yelt yelk yesk hult hulp hust dast dask dand fuft fulp fult fulk fump funt tunt fusk tulk tulp tult tust gask poft posk jask bamp bant baft gomp goft gosk yant yand yamp yaft yast yask ront rosk delk delp demp wilp wilk wint filt filp fimp fint zulk zult zulp zump zunt zund zuft zusk zust lusk lulk lulp lult rilk rilp rilt rimp rint mump mulk mulp mult sulp pisk pift pilp pilt pilk lilp lisk rulk rult rulp rund nask naft namp nant nand dilt dilp dimp bont bomp lomp lont losk yoft yont yosk mimp milp dosk domp foft fomp fosk bilp bimp bist pesk pelp pelk pemp peft nesk nelp nelk nemp nent nend neft jusk jult julk zoft zont zomp zosk famp fask kisk kilp kint kift vusk vust vuft vulk vulp vult vump vund vunt yusk yust yuft gult gulk yund yunt yump yulk yult yulp gusk tesk teft telp telt telk zilp zilt zimp zint zift zisk zist vift vilt vilp vimp vint visk vist bult bulp",real:"hand band sand land lamp camp damp best nest rest test west milk silk gift lift belt felt melt desk mask jump bump lump tent bent went fast last past"},
+{id:"silent-e",title:"Silent e (CVCe)",made:"scube scuke scume pame pape labe blide blibe blile blime blike brube brupe nime crobe blole blome blope drate drabe drale flane snube flabe snune snume snule flape flate slape slabe slame slale dube frime frine fribe fripe mape smope smode smobe smone smole smome habe prile pribe pripe vope vobe vome grabe stite stibe stime stine trome trone smipe smime smine smike smide smibe crube jope zabe zame zake zate zape spape gluke glule glune vate spabe vake spame spale vame vabe vade stobe stome blape blale blabe prupe prule prume pruke frope frote frole frobe spope spone spome spole spobe drine drime drike drite wape wabe wame clupe clume clule clube scade scabe scame scake pude drode drobe drome droke frule frune fruke frube frupe wobe swode swoke swome swone hibe glone glole twoke twome twole twone twobe twode twope twote smate smape smade smabe smale smame smane smake flune flule flube flupe hube dape grube grude fube tude fupe twime twide twibe twipe gade gake spime spibe spipe pobe trule trume clibe crabe crade crale spupe spube plude plube plule plune pluke plute plupe bape stube stume goke gope clome clole clobe flobe flole yame yake yabe yate swite swibe swide swike skibe skike wibe fipe fime zule zube zude zupe zute glite glipe glime glile glike drube druke drume snate snane sname snabe lule brate brape brabe mube plipe plibe plike plile plime pline pibe scode scobe scome scoke nake nane slume slule slune slube slute smupe smule smume smune smube smude twade twabe clabe twame twale clake clale twate clape twape yode flibe yope yote flile flime slile sline slibe crite frabe frane tade tabe mibe grome grobe grode fode bime trabe trame bipe trape snope snoke snome snole snone slome slole swake swame swabe swape brobe prape brope prabe grike prane prale prame gribe zode zobe zole zome zote zope stape stabe plobe ploke plone plole plome glale glake glabe glate vupe glape vude vube vume vune yupe yube yude gube yume snibe snine snime snile blune blule blube bripe plale plame plabe plape",real:"cake make bake lake take name game same gate late bike like hike kite bite time dime ride hide five bone home hope rope note nose rose cube cute mule tube flute rule these"},
+{id:"vowel-teams",title:"Vowel teams: ai, ay, ee, oa",made:"paim skeel skeek croaf moaf feep bloap bloaf bloam drail drait flait flain slail slaim pleen pleem pleel pleep zeek zeet zeep speem speep smoap smoad smoaf smoam smoan voam voaf voap troan troam dreen dreet dreep noaf sleel sleen weem joap zait zaim vaid vaim vait spail spaim stoaf stoam blail froaf froap froat spoan spoam spoaf spoap snay smeep smeed smeen smeem smeek waim scaim scaid bleem bleel bleen droam droak droaf droad woaf swoaf swoad swoak swoan swoam smay tway gloaf gloan twoap twoat twoak twoam twoan twoad twoaf smaid smain smaim smail smait gaid sneen sneem sneet crail craid breep goap goak cloam floaf yait yaim glay tweel tweem snain snaim snait brait scoam scoak scoad nain sweek sweem blay preel gleel gleek gleet gleep clail twail twaim twaid twait yoad yoaf yoap yoat frain taid groam groad groaf foad foaf traim peem snoap snoaf snoak snoam snoan sloam swaim broap praim prail prain zoad zoam zoat zoap ploak ploam ploan glail glait cleep cleel cleed fleem fleel fleen fleep freep freem plaim plail treel",real:"rain pain main train tail mail nail sail wait paid snail day play stay say may pay way hay gray tray clay see bee tree free feet meet seed need keep deep sheep green boat coat goat road soap toad loaf coach"},
+{id:"r-controlled",title:"R-controlled: ar, or, er, ir, ur",made:"scurb scurm scurp parn parb parp larb larm lart larp blirp blirm blirn blirk brurt brurp brurd brurb brurm brurk nirn nirb nirp sarm skerm skerb skerp crort crorp crorm crorn crork crord crorb morb morm morp grerk grern grerm grerb grerd grerp grert ferp ferb sterp sterb blorp blort blork blorn blorm blorb drarm drarn drark drard drarb drart drarp snurb snurk snurn snurm snurp flark flarm flarn flarb flarp flart slarp slart slark slarm slarn slarb slard durb durd frirn frirm frirk frird frirb frirt frirp tirb tirp marm marb mard marp plerp plert plerb plerd plerk plern plerm zert zerp zern zerm zerb sperb sperp twurt trird twurn twurm trirb twurb trirm trirn twurd trirk trirt trirp lerm lerb lerp lert smorm smorn smork smord smorb smorp harb prirk prirm prirn prirb prird prirp prirt torb torm vorb vord vork vorm vorn vorp vort stirp stirb grarn grarm grark grard grarb grart grarp trorb trord trork trorn trorm trorp trort smirn smirm smirb smirp smirt drerp drert drerb drerd drerk drerm drern norp norb slert slerm slern slerk slerd slerb werb werp crurd crurb crurn crurm crurk crurt crurp horb jorm jorn jork jort zarb zard zark zarn zarm zarp zart glurp glurt glurk glurm glurn glurb glurd merm merb merp sparb sparm sparn spart sparp vart varp varn varm vark vard varb storp storn storb blarb blarm blarn blark blart blarp rerb rern rerk rert rerp prurm prurn prurk prurd prurb prurt prurp swurt swurp swurb swurm swurk frorp frort frork frorm frorn frorb frord jirn sporn sporm sporb sporp drirt drirp drird drirb drirm drirn drirk nurp nurn nurb smern smerm smerb smert smerp verk verm verp clurt clurp clurm clurn clurb scarm scarn scarb scart blerk blerm blern blerp purb drorp drort drorb drord drork drorn drorm rark rarn rarb rarp rart frurp frurt frurk frurn frurm frurb frurd jern glorb glork glorn glorm glorp glort yerb yerd yerm yerp smarp smarb smark smarn smarm flurp flurd flurb flurm flurk darm darb darp grurp grurt grurk grurn grurm grurb grurd furb furp turp turb twird twirb twirn twirm twirt snerp snerb snerk snern snerm gart garp garm garn gark spirb spirp porp porb trurp trurt trurb trurd trurk trurm trurn clirb clirm clirn clirp clirt crarp crart crarb crard crark crarn crarm brerd brerb brerm brerk brert brerp spurp spurb jarp jart jark jarn jarm plurb plurd plurk plurn plurm plurp plurt barp sturb sturp gort gork gorn gorm clord clorb clorn clorm clort clorp florp florb florn florm flork yarb yarm yark yart yarp rort rorp rorb rorm rorn swirb swirk swirm swirp swirt skirp skirm skirb derb derd wirb wirp firb firp zurn zurm zurb zurt zurp glird glirb glirm glirn glirk glirt glirp twern twerm twerb twerd twert drurb drurd drurk drurm drurn drurp drurt snart snarp snarb snarn snarm wurp wurb lurp lurt lurm lurb rirp rirt rirb rirk rirn brark brarn brarm brarb brard brarp brart cark crert crerp crerd crerb crern crerm crerk murp murm murb plird plirb plirn plirm plirk plirt plirp pirb lirt lirp lirm lirb rurt rurp rurb rurn rurk scorb scorm narb narn narm nart narp swerb swerm swerk swert swerp prert prerp prerm prern prerk prerd prerb slurm slurn slurk slurd slurb slurt dird dirb borp lorp lort lorm lorb glerk glerm glern glerb glerd glerp glert smurt smurp smurn smurm smurb clarm clarn clarb clarp clart flirb flird flirk flirm flirp yorm yorb yorp yort slirt slirb slird slirk slirm slirn crirp crirt crirk crirn crirm crirb crird frard frarb frarn frarm frark frart frarp tarm tark tarb mirb mirm mirp dorp dorb grorb grord grork grorm grorn grorp grort forp forb forn trart trarp trarm trarn trark trard trarb perb snorp snorm snorn snorb nern nerb nerp slort slorp slord slorb slorn slorm slork prarb prard prark prarm prarn prarp prart brort brorp brord brorb brorm brorn brork jurn grird grirb grirn grirm grirk grirt grirp zort zorp zorm zorn zorb starp starb starm starn plorp plort plorb plord plork plorm plorn farb farp vurp vurk vurm glarm glarn glark glarb glart glarp yurp yurb yurd yurm snirp snirn snirm snirk snirb gurk gurn clerm clern clerb clert clerp flerd flerb flerm flerk flerp blurp blurk blurm blurn brirp brirt brirb brird brirk brirm prort prorp prorn prorm prork prord prorb terb terp frerk frern frerm frerb frerd frerp frert plarn plarm plark plard plarb plart plarp zirp zirt zirn zirm zirb virp virm virk trerb trerd trerk trerm trern trerp trert",real:"car star far jar bar park dark farm arm hard yard card shark barn for corn horn fork born sort short storm sport torn cord her fern term bird girl first shirt dirt stir fur burn turn hurt curl surf nurse"}
+];
+/*end data*/
+const $ = id => document.getElementById(id), form = $("form");
+let sheet = [];  // {word, pattern, real}
+
+$("patterns").innerHTML = PATTERNS.map((p, i) => `<label><input type="checkbox" name="pattern" value="${p.id}"${i < 5 ? " checked" : ""}>${p.title}</label>`).join("");
+
+/** A word of a pattern that is not on the sheet, or undefined when there are none left. */
+function draw(pattern, real) {
+  const used = new Set(sheet.map(w => w.word));
+  const pool = pattern[real ? "real" : "made"].split(" ").filter(w => !used.has(w));
+  return pool.length ? { word: pool[Math.floor(Math.random() * pool.length)], pattern, real } : undefined;
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function make() {
+  const f = new FormData(form), ids = f.getAll("pattern"), mix = f.get("kind") === "mix", count = +f.get("count");
+  const chosen = shuffle(PATTERNS.filter(p => ids.includes(p.id)));
+  sheet = [];
+  // One word from each pattern in turn, half of them real in a mix, until the sheet is full or the patterns run out.
+  for (const real of mix ? [true, false] : [false]) {
+    const goal = !mix ? count : real ? count / 2 : sheet.length * 2;
+    for (let i = 0, dry = 0; chosen.length && sheet.length < goal && dry < chosen.length; i++) {
+      const w = draw(chosen[i % chosen.length], real);
+      if (w) { sheet.push(w); dry = 0; } else dry++;
+    }
+  }
+  shuffle(sheet);
+  show();
+  $("hint").textContent = !chosen.length ? "Pick at least one pattern." : sheet.length < count ? `Only ${sheet.length} words fit. Pick another pattern for more.` : "Tap a word to swap it for another.";
+}
+function show() {
+  const cards = new FormData(form).get("layout") === "cards", real = sheet.filter(w => w.real).map(w => w.word);
+  $("sheet").classList.toggle("cards", cards);
+  $("words").innerHTML = sheet.map((w, i) => `<li><button type="button" data-i="${i}" aria-label="${w.word}, swap for another word">${w.word}</button></li>`).join("");
+  $("score").textContent = `Score / ${sheet.length}`;
+  $("key").hidden = !real.length;
+  $("key").textContent = `Real words: ${real.join(", ")}.`;
+}
+form.addEventListener("submit", e => { e.preventDefault(); make(); });
+form.addEventListener("change", e => e.target.name === "layout" ? show() : make());
+$("words").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const i = +b.dataset.i, w = draw(sheet[i].pattern, sheet[i].real);
+  if (w) { sheet[i] = w; show(); document.querySelector(`[data-i="${i}"]`).focus(); }
+});
+$("print").addEventListener("click", () => print());
+make();
+</script>
+</body>
+</html>
